@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>my inbox 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(180deg,#ffd6eb,#f3e6ff);
+  font-family:Quicksand;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:30px 15px;
+}
+
+h2{
+  margin-bottom:18px;
+}
+
+.card{
+  background:white;
+  width:100%;
+  max-width:340px;
+  border-radius:22px;
+  padding:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  margin-bottom:12px;
+}
+
+.card small{
+  opacity:.6;
+}
+
+.empty{
+  opacity:.6;
+  margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<h2>my inbox 💌</h2>
+<div id="list"></div>
+
+<script>
+let inbox=JSON.parse(localStorage.getItem("inbox"))||[];
+
+if(inbox.length===0){
+ document.getElementById("list").innerHTML=
+ `<div class="empty">no messages yet 🥺</div>`;
+}else{
+ inbox.reverse().forEach(m=>{
+   document.getElementById("list").innerHTML+=`
+   <div class="card">
+     <small>${m.time}</small>
+     <p><b>${m.answer}</b></p>
+     <p>${m.text}</p>
+   </div>`;
+ });
+}
+</script>
+
+</body>
+</html>
